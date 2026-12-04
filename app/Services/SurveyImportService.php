@@ -74,7 +74,8 @@ class SurveyImportService
                     $data = $this->parseRow($row, $columns, $criteria);
                     $this->store($data, $reference);
                     $imported++;
-                } catch (\RuntimeException $e) {
+                // } catch (\RuntimeException $e) {
+                } catch (\Throwable $e) {
                     $failed[] = "Baris {$rowNumber}: {$e->getMessage()}";
                 }
             }
